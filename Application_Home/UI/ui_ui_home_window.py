@@ -1,112 +1,202 @@
+
 # -*- coding: utf-8 -*-
 
-################################################################################
-## Form generated from reading UI file 'ui_home_window.ui'
-##
-## Created by: Qt User Interface Compiler version 6.12.0
-##
-## WARNING! All changes made in this file will be lost when recompiling UI file!
-################################################################################
+from PySide6 import QtCore, QtGui, QtWidgets
 
-from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
-    QMetaObject, QObject, QPoint, QRect,
-    QSize, QTime, QUrl, Qt)
-from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
-    QFont, QFontDatabase, QGradient, QIcon,
-    QImage, QKeySequence, QLinearGradient, QPainter,
-    QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QGridLayout, QGroupBox, QLabel,
-    QPushButton, QSizePolicy, QSpacerItem, QVBoxLayout,
-    QWidget)
 
 class Ui_w_home(object):
+
     def setupUi(self, w_home):
-        if not w_home.objectName():
-            w_home.setObjectName(u"w_home")
-        w_home.resize(543, 456)
-        self.gridLayout = QGridLayout(w_home)
-        self.gridLayout.setObjectName(u"gridLayout")
-        self.pushButton_4 = QPushButton(w_home)
-        self.pushButton_4.setObjectName(u"pushButton_4")
 
-        self.gridLayout.addWidget(self.pushButton_4, 0, 2, 1, 1)
+        w_home.setObjectName("w_home")
+        w_home.resize(686, 583)
+        w_home.setMinimumSize(686, 583)
 
-        self.horizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        # ======================================
+        # MAIN LAYOUT
+        # ======================================
 
-        self.gridLayout.addItem(self.horizontalSpacer, 0, 0, 1, 1)
+        self.mainLayout = QtWidgets.QVBoxLayout(w_home)
+        self.mainLayout.setContentsMargins(18, 20, 18, 12)
+        self.mainLayout.setSpacing(10)
 
-        self.label = QLabel(w_home)
-        self.label.setObjectName(u"label")
-        self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        # ======================================
+        # TOP PROFILE SECTION
+        # ======================================
 
-        self.gridLayout.addWidget(self.label, 0, 1, 1, 1)
+        self.topLayout = QtWidgets.QHBoxLayout()
+        self.topLayout.setSpacing(10)
 
-        self.groupBox = QGroupBox(w_home)
-        self.groupBox.setObjectName(u"groupBox")
-        self.groupBox.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.gridLayout_2 = QGridLayout(self.groupBox)
-        self.gridLayout_2.setObjectName(u"gridLayout_2")
-        self.label_2 = QLabel(self.groupBox)
-        self.label_2.setObjectName(u"label_2")
-        self.label_2.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.topSpacer = QtWidgets.QSpacerItem(
+            40, 20,
+            QtWidgets.QSizePolicy.Policy.Expanding,
+            QtWidgets.QSizePolicy.Policy.Minimum
+        )
 
-        self.gridLayout_2.addWidget(self.label_2, 2, 0, 1, 1)
+        self.topLayout.addItem(self.topSpacer)
 
-        self.verticalLayout = QVBoxLayout()
-        self.verticalLayout.setObjectName(u"verticalLayout")
-        self.pushButton = QPushButton(self.groupBox)
-        self.pushButton.setObjectName(u"pushButton")
+        self.label = QtWidgets.QLabel(w_home)
+        self.label.setObjectName("label")
+        self.label.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignCenter
+        )
 
-        self.verticalLayout.addWidget(self.pushButton)
+        self.topLayout.addWidget(self.label)
 
-        self.pushButton_2 = QPushButton(self.groupBox)
-        self.pushButton_2.setObjectName(u"pushButton_2")
+        self.pushButton_4 = QtWidgets.QPushButton(w_home)
+        self.pushButton_4.setObjectName("pushButton_4")
+        self.pushButton_4.setMinimumSize(95, 35)
 
-        self.verticalLayout.addWidget(self.pushButton_2)
+        self.topLayout.addWidget(self.pushButton_4)
 
-        self.pushButton_3 = QPushButton(self.groupBox)
-        self.pushButton_3.setObjectName(u"pushButton_3")
+        self.mainLayout.addLayout(self.topLayout)
 
-        self.verticalLayout.addWidget(self.pushButton_3)
+        # ======================================
+        # HOME GROUP BOX
+        # ======================================
 
-        self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.groupBox = QtWidgets.QGroupBox(w_home)
+        self.groupBox.setObjectName("groupBox")
+        self.groupBox.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignCenter
+        )
 
-        self.verticalLayout.addItem(self.verticalSpacer)
+        self.groupLayout = QtWidgets.QVBoxLayout(
+            self.groupBox
+        )
 
+        self.groupLayout.setContentsMargins(
+            14, 15, 14, 15
+        )
 
-        self.gridLayout_2.addLayout(self.verticalLayout, 0, 0, 1, 2)
+        self.groupLayout.setSpacing(10)
 
-        self.label_3 = QLabel(self.groupBox)
-        self.label_3.setObjectName(u"label_3")
-        self.label_3.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        # URL SHORTENER BUTTON
 
-        self.gridLayout_2.addWidget(self.label_3, 2, 1, 1, 1)
+        self.pushButton = QtWidgets.QPushButton(
+            self.groupBox
+        )
 
-        self.label_4 = QLabel(self.groupBox)
-        self.label_4.setObjectName(u"label_4")
-        self.label_4.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.pushButton.setObjectName("pushButton")
+        self.pushButton.setMinimumHeight(32)
 
-        self.gridLayout_2.addWidget(self.label_4, 1, 0, 1, 2)
+        self.groupLayout.addWidget(self.pushButton)
 
+        # SMS / EMAIL BUTTON
 
-        self.gridLayout.addWidget(self.groupBox, 2, 0, 1, 3)
+        self.pushButton_2 = QtWidgets.QPushButton(
+            self.groupBox
+        )
 
+        self.pushButton_2.setObjectName("pushButton_2")
+        self.pushButton_2.setMinimumHeight(32)
+
+        self.groupLayout.addWidget(self.pushButton_2)
+
+        # FAKE DATA GENERATOR BUTTON
+
+        self.pushButton_3 = QtWidgets.QPushButton(
+            self.groupBox
+        )
+
+        self.pushButton_3.setObjectName("pushButton_3")
+        self.pushButton_3.setMinimumHeight(32)
+
+        self.groupLayout.addWidget(self.pushButton_3)
+
+        # Empty space inside Home group box
+
+        self.groupLayout.addStretch()
+
+        self.mainLayout.addWidget(
+            self.groupBox,
+            stretch=1
+        )
+
+        # ======================================
+        # MADE BY SECTION
+        # ======================================
+
+        self.label_4 = QtWidgets.QLabel(w_home)
+        self.label_4.setObjectName("label_4")
+        self.label_4.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignCenter
+        )
+
+        self.mainLayout.addWidget(self.label_4)
+
+        # Names layout
+
+        self.namesLayout = QtWidgets.QHBoxLayout()
+
+        self.label_2 = QtWidgets.QLabel(w_home)
+        self.label_2.setObjectName("label_2")
+        self.label_2.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignCenter
+        )
+
+        self.label_3 = QtWidgets.QLabel(w_home)
+        self.label_3.setObjectName("label_3")
+        self.label_3.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignCenter
+        )
+
+        self.namesLayout.addWidget(self.label_2)
+        self.namesLayout.addWidget(self.label_3)
+
+        self.mainLayout.addLayout(self.namesLayout)
+
+        # ======================================
+        # TEXT AND WINDOW TITLE
+        # ======================================
 
         self.retranslateUi(w_home)
 
-        QMetaObject.connectSlotsByName(w_home)
-    # setupUi
+        QtCore.QMetaObject.connectSlotsByName(w_home)
 
     def retranslateUi(self, w_home):
-        w_home.setWindowTitle(QCoreApplication.translate("w_home", u"SIA2Utilities Home", None))
-        self.pushButton_4.setText(QCoreApplication.translate("w_home", u"Sign Out", None))
-        self.label.setText(QCoreApplication.translate("w_home", u"Profile Name", None))
-        self.groupBox.setTitle(QCoreApplication.translate("w_home", u"Home", None))
-        self.label_2.setText(QCoreApplication.translate("w_home", u"Mendoza, John Michael", None))
-        self.pushButton.setText(QCoreApplication.translate("w_home", u"URL Shortener", None))
-        self.pushButton_2.setText(QCoreApplication.translate("w_home", u"SMS / Email", None))
-        self.pushButton_3.setText(QCoreApplication.translate("w_home", u"Fake Data Generator", None))
-        self.label_3.setText(QCoreApplication.translate("w_home", u"Bonifacio, Jurys Jacob", None))
-        self.label_4.setText(QCoreApplication.translate("w_home", u"Made by", None))
-    # retranslateUi
 
+        _translate = QtCore.QCoreApplication.translate
+
+        w_home.setWindowTitle(
+            _translate(
+                "w_home",
+                "SIA2Utilities Home"
+            )
+        )
+
+        self.label.setText(
+            _translate("w_home", "Profile Name")
+        )
+
+        self.groupBox.setTitle(
+            _translate("w_home", "Home")
+        )
+
+        self.pushButton.setText(
+            _translate("w_home", "URL Shortener")
+        )
+
+        self.pushButton_2.setText(
+            _translate("w_home", "SMS / Email")
+        )
+
+        self.pushButton_3.setText(
+            _translate("w_home", "Fake Data Generator")
+        )
+
+        self.pushButton_4.setText(
+            _translate("w_home", "Sign Out")
+        )
+
+        self.label_4.setText(
+            _translate("w_home", "Made by")
+        )
+
+        self.label_2.setText(
+            _translate("w_home", "Mendoza, John Michael")
+        )
+
+        self.label_3.setText(
+            _translate("w_home", "Bonifacio, Jurys Jacob")
+        )

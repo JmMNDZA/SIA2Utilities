@@ -7,6 +7,7 @@ from Application_FakeDataGenerator.fakedatagenerator import FakeDataGenerator
 from Application_Home.home import Home
 from Application_Login.login import LoginForm
 from Application_SignUp.signup import SignUpWindow
+from Application_SmsEmail.sms_email import SMSEmailWindow
 from Application_UrlShortener.urlshortener import UrlShortener
 
 
@@ -14,12 +15,15 @@ class Application:
 
     def __init__(self):
 
+        print("Initializing application...")
+
         # Initialize all windows
         self.login_window = LoginForm()
         self.signup_window = SignUpWindow()
         self.home_window = Home()
         self.url_shortener_window = UrlShortener()
         self.fake_data_window = FakeDataGenerator()
+        self.sms_email_window = SMSEmailWindow()
 
         self.windows = (
             self.login_window,
@@ -27,18 +31,17 @@ class Application:
             self.home_window,
             self.url_shortener_window,
             self.fake_data_window,
+            self.sms_email_window,
         )
 
         # ======================================
         # LOGIN NAVIGATION
         # ======================================
 
-        # Open Homepage ONLY after successful authentication
         self.login_window.login_successful.connect(
             self.login_success
         )
 
-        # Open Sign Up window
         self.login_window.pushButton.clicked.connect(
             lambda: self.show_window(self.signup_window)
         )
@@ -61,6 +64,10 @@ class Application:
 
         self.home_window.pushButton.clicked.connect(
             lambda: self.show_window(self.url_shortener_window)
+        )
+
+        self.home_window.pushButton_2.clicked.connect(
+            lambda: self.show_window(self.sms_email_window)
         )
 
         self.home_window.pushButton_3.clicked.connect(
@@ -87,18 +94,29 @@ class Application:
             lambda: self.show_window(self.home_window)
         )
 
-    # ======================================
+        # ======================================
+        # SMS / EMAIL NAVIGATION
+        # ======================================
+
+        self.sms_email_window.back_button.clicked.connect(
+            lambda: self.show_window(self.home_window)
+        )
+
+        print("All windows initialized.")
+
+    # ==========================================
     # SUCCESSFUL LOGIN
-    # ======================================
+    # ==========================================
 
     def login_success(self, username):
 
-        # Only authenticated users reach this method
+        print(f"Login successful: {username}")
+
         self.show_window(self.home_window)
 
-    # ======================================
+    # ==========================================
     # WINDOW NAVIGATION
-    # ======================================
+    # ==========================================
 
     def show_window(self, window):
 
@@ -106,6 +124,8 @@ class Application:
             current_window.hide()
 
         window.show()
+        window.raise_()
+        window.activateWindow()
 
 
 # ==========================================
@@ -116,8 +136,26 @@ if __name__ == "__main__":
 
     app = qtw.QApplication(sys.argv)
 
-    application = Application()
+    try:
 
-    application.show_window(application.login_window)
+        application = Application()
 
-    sys.exit(app.exec())
+        application.show_window(
+            application.login_window
+        )
+
+        print("Login GUI opened successfully.")
+
+        sys.exit(app.exec())
+
+    except Exception as error:
+
+        import traceback
+
+        traceback.print_exc()
+
+        qtw.QMessageBox.critical(
+            None,
+            "Application Error",
+            str(error)
+        )
