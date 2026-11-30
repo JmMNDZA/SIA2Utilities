@@ -39,3 +39,16 @@ Opens Designer blank.
 - **Working directory:** `$ProjectFileDir$`
 
 > **Note:** After converting UI or RSC to PY, **DO NOT** edit the generated `.py` files. To make changes, open Designer, save the `.ui` or `.qrc` file, then convert it again.
+
+## TinyURL URL Shortener
+
+The URL shortener uses the TinyURL API. Set `TINYURL_API_TOKEN` in the
+environment before launching the application. For example, on Linux or macOS:
+
+```sh
+export TINYURL_API_TOKEN="your-tinyurl-api-token"
+python main.py
+```
+
+The token is not stored in the project. If an API token has been shared in a
+chat or committed to source control, revoke it and use a newly generated token.
