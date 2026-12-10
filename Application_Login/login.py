@@ -28,6 +28,7 @@ class LoginForm(qtw.QWidget, Ui_W_LoginForm):
 
         # Connect Login button
         self.pb_Cancel.clicked.connect(self.login)
+        self.pb_Ok.clicked.connect(self.login_with_google)
 
         # Connect password visibility checkbox
         self.checkBox.toggled.connect(self.toggle_password)
@@ -109,6 +110,37 @@ class LoginForm(qtw.QWidget, Ui_W_LoginForm):
             )
 
             return
+
+
+    def login_with_google(self):
+
+        try:
+            from google_auth import get_user_info, google_login
+
+            user = get_user_info(google_login())
+            email = user.get("email")
+
+            if not email:
+                raise ValueError("Google did not return an email address.")
+
+            display_name = user.get("name") or email
+            message = f"Signed in with Google as {display_name}."
+
+            qtw.QMessageBox.information(
+                self,
+                "Google Login Successful",
+                message
+            )
+
+            self.label_Message.setText(message)
+            self.login_successful.emit(email)
+
+        except Exception as error:
+            qtw.QMessageBox.critical(
+                self,
+                "Google Login Failed",
+                str(error)
+            )
 
 
 # ==========================================

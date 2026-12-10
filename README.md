@@ -52,3 +52,18 @@ python main.py
 
 The token is not stored in the project. If an API token has been shared in a
 chat or committed to source control, revoke it and use a newly generated token.
+
+## Google Sign-In
+
+The login screen's Google button opens Google's browser-based sign-in flow. The
+first sign-in requires the OAuth client JSON file in the project root, named
+`client_secret_185704332223-d3pje4fte0g1p5i1p585e6qj4dcme6v6.apps.googleusercontent.com.json`.
+Install the Google client libraries if needed:
+
+```sh
+python -m pip install google-auth google-auth-oauthlib google-api-python-client
+```
+
+Google sign-in tokens are saved in `token.json`; both files are excluded from
+version control. Keep the OAuth client file private, and rotate its client
+secret if it has been committed or shared.

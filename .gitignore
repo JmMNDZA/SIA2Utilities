@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .venv/
+client_secret_185704332223-d3pje4fte0g1p5i1p585e6qj4dcme6v6.apps.googleusercontent.com.json
+token.json
