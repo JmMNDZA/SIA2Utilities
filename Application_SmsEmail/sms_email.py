@@ -2,6 +2,9 @@
 import sys
 import re
 
+from Application_API.email_api import send_email
+from Application_API.sms_api import send_sms
+
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -16,6 +19,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QGroupBox
 )
+
 from PySide6.QtCore import Qt
 
 
@@ -39,6 +43,7 @@ class SMSEmailWindow(QWidget):
 
         title = QLabel("SMS and Email Utility")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
         title.setStyleSheet("""
             font-size: 24px;
             font-weight: bold;
@@ -47,14 +52,13 @@ class SMSEmailWindow(QWidget):
         """)
 
         description = QLabel(
-            "Compose and simulate sending SMS messages and emails."
+            "Compose and send SMS messages and emails."
         )
         description.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         main_layout.addWidget(title)
         main_layout.addWidget(description)
 
-        # Create tabs
         self.tabs = QTabWidget()
 
         self.setup_sms_tab()
@@ -62,9 +66,7 @@ class SMSEmailWindow(QWidget):
 
         main_layout.addWidget(self.tabs)
 
-        # ======================================
         # BACK TO HOME BUTTON
-        # ======================================
 
         self.back_button = QPushButton("Home")
         self.back_button.setFixedSize(146, 30)
@@ -107,7 +109,9 @@ class SMSEmailWindow(QWidget):
         form = QFormLayout(group)
 
         self.sms_number = QLineEdit()
-        self.sms_number.setPlaceholderText("Enter mobile number")
+        self.sms_number.setPlaceholderText(
+            "09XXXXXXXXX or +639XXXXXXXXX"
+        )
 
         self.sms_message = QTextEdit()
         self.sms_message.setPlaceholderText(
@@ -141,8 +145,13 @@ class SMSEmailWindow(QWidget):
         layout.addLayout(button_layout)
         layout.addStretch()
 
-        self.sms_send_button.clicked.connect(self.simulate_sms)
-        self.sms_clear_button.clicked.connect(self.clear_sms)
+        self.sms_send_button.clicked.connect(
+            self.send_sms_message
+        )
+
+        self.sms_clear_button.clicked.connect(
+            self.clear_sms
+        )
 
         self.tabs.addTab(sms_widget, "SMS")
 
@@ -201,21 +210,27 @@ class SMSEmailWindow(QWidget):
         layout.addLayout(button_layout)
         layout.addStretch()
 
-        self.email_send_button.clicked.connect(self.simulate_email)
-        self.email_clear_button.clicked.connect(self.clear_email)
+        self.email_send_button.clicked.connect(
+            self.send_email_message
+        )
+
+        self.email_clear_button.clicked.connect(
+            self.clear_email
+        )
 
         self.tabs.addTab(email_widget, "Email")
 
     # ==========================================
-    # SIMULATE SMS SENDING
+    # ACTUAL SMS SENDING - UNISMS
     # ==========================================
 
-    def simulate_sms(self):
+    def send_sms_message(self):
 
         number = self.sms_number.text().strip()
         message = self.sms_message.toPlainText().strip()
 
         if not number or not message:
+
             QMessageBox.warning(
                 self,
                 "Missing Information",
@@ -223,36 +238,80 @@ class SMSEmailWindow(QWidget):
             )
             return
 
-        if not re.fullmatch(r"\+?[0-9][0-9\s-]{6,18}", number):
+        # Philippine mobile number validation
+        phone_pattern = r"^(09\d{9}|\+639\d{9})$"
+
+        if not re.fullmatch(phone_pattern, number):
+
             QMessageBox.warning(
                 self,
                 "Invalid Number",
-                "Please enter a valid mobile number."
+                "Enter a valid Philippine mobile number:\n\n"
+                "09XXXXXXXXX or +639XXXXXXXXX"
             )
             return
 
-        QMessageBox.information(
-            self,
-            "SMS Sent (Simulation)",
-            f"SMS successfully simulated!\n\n"
-            f"Recipient: {number}\n\n"
-            f"Message:\n{message}\n\n"
-            f"Note: No actual SMS was sent."
-        )
+        if len(message) > 670:
 
-        self.sms_message.clear()
+            QMessageBox.warning(
+                self,
+                "Message Too Long",
+                "SMS messages must not exceed 670 characters."
+            )
+            return
+
+        self.sms_send_button.setEnabled(False)
+        self.sms_send_button.setText("Sending...")
+
+        try:
+
+            success, result = send_sms(number, message)
+
+            if success:
+
+                QMessageBox.information(
+                    self,
+                    "SMS Submitted",
+                    result +
+                    "\n\nThe message has been accepted for processing. "
+                    "Check its delivery status in your UniSMS dashboard."
+                )
+
+                self.sms_message.clear()
+
+            else:
+
+                QMessageBox.critical(
+                    self,
+                    "SMS Sending Failed",
+                    result
+                )
+
+        except Exception as error:
+
+            QMessageBox.critical(
+                self,
+                "SMS Error",
+                str(error)
+            )
+
+        finally:
+
+            self.sms_send_button.setEnabled(True)
+            self.sms_send_button.setText("Send SMS")
 
     # ==========================================
-    # SIMULATE EMAIL SENDING
+    # ACTUAL EMAIL SENDING - EMAILJS
     # ==========================================
 
-    def simulate_email(self):
+    def send_email_message(self):
 
         recipient = self.email_recipient.text().strip()
         subject = self.email_subject.text().strip()
         message = self.email_message.toPlainText().strip()
 
         if not recipient or not subject or not message:
+
             QMessageBox.warning(
                 self,
                 "Missing Information",
@@ -263,6 +322,7 @@ class SMSEmailWindow(QWidget):
         email_pattern = r"^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$"
 
         if not re.fullmatch(email_pattern, recipient):
+
             QMessageBox.warning(
                 self,
                 "Invalid Email",
@@ -270,17 +330,49 @@ class SMSEmailWindow(QWidget):
             )
             return
 
-        QMessageBox.information(
-            self,
-            "Email Sent (Simulation)",
-            f"Email successfully simulated!\n\n"
-            f"To: {recipient}\n"
-            f"Subject: {subject}\n\n"
-            f"Message:\n{message}\n\n"
-            f"Note: No actual email was sent."
-        )
+        self.email_send_button.setEnabled(False)
+        self.email_send_button.setText("Sending...")
 
-        self.email_message.clear()
+        try:
+
+            success, result = send_email(
+                recipient,
+                subject,
+                message
+            )
+
+            if success:
+
+                QMessageBox.information(
+                    self,
+                    "Email Sent",
+                    f"Email successfully sent!\n\n"
+                    f"Recipient: {recipient}\n"
+                    f"Subject: {subject}"
+                )
+
+                self.email_message.clear()
+
+            else:
+
+                QMessageBox.critical(
+                    self,
+                    "Email Sending Failed",
+                    result
+                )
+
+        except Exception as error:
+
+            QMessageBox.critical(
+                self,
+                "Email Error",
+                str(error)
+            )
+
+        finally:
+
+            self.email_send_button.setEnabled(True)
+            self.email_send_button.setText("Send Email")
 
     # ==========================================
     # CLEAR SMS
