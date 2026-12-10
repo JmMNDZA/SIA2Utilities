@@ -33,10 +33,18 @@ class SignUpWindow(QWidget):
         # Load and display the Qt Designer form
         self.ui = Ui_SignUpForm()
         self.ui.setupUi(self)
+        self.setStyleSheet("")
+        font = self.font()
+        font.setPointSize(12)
+        self.setFont(font)
+        self.ui.main_layout.setContentsMargins(9, 9, 9, 9)
+        self.ui.main_layout.setSpacing(9)
+        self.ui.group_layout.setContentsMargins(9, 14, 9, 9)
+        self.ui.group_layout.setSpacing(6)
 
         # Window settings
         self.setWindowTitle("SIA2 Utilities")
-        self.setFixedSize(500, 650)
+        self.setFixedSize(398, 560)
 
         # Access Designer widgets
         self.username_input = self.ui.username_input
@@ -48,6 +56,21 @@ class SignUpWindow(QWidget):
         self.signup_button = self.ui.signup_button
         self.google_button = self.ui.google_button
         self.login_button = self.ui.login_button
+
+        for line_edit in (
+            self.username_input,
+            self.email_input,
+            self.password_input,
+            self.confirm_password_input,
+        ):
+            line_edit.setMinimumHeight(32)
+
+        for button in (
+            self.signup_button,
+            self.google_button,
+            self.login_button,
+        ):
+            button.setMinimumHeight(35)
 
         # Connect GUI actions
         self.show_password.toggled.connect(

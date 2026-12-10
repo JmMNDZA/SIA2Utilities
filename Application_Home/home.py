@@ -12,6 +12,9 @@ class Home(qtw.QWidget, Ui_w_home):
 
         self.setupUi(self)
 
+    def set_profile_name(self, profile_name):
+        self.label.setText(profile_name)
+
 
 if __name__ == "__main__":
 

@@ -30,6 +30,9 @@ class SMSEmailWindow(QWidget):
 
         self.setWindowTitle("SIA2 Utilities - SMS and Email")
         self.setFixedSize(600, 650)
+        font = self.font()
+        font.setPointSize(12)
+        self.setFont(font)
 
         self.setup_ui()
 
@@ -44,12 +47,10 @@ class SMSEmailWindow(QWidget):
         title = QLabel("SMS and Email Utility")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        title.setStyleSheet("""
-            font-size: 24px;
-            font-weight: bold;
-            color: #135097;
-            padding: 15px;
-        """)
+        title_font = title.font()
+        title_font.setPointSize(16)
+        title_font.setBold(True)
+        title.setFont(title_font)
 
         description = QLabel(
             "Compose and send SMS messages and emails."
@@ -69,27 +70,7 @@ class SMSEmailWindow(QWidget):
         # BACK TO HOME BUTTON
 
         self.back_button = QPushButton("Home")
-        self.back_button.setFixedSize(146, 30)
-
-        self.back_button.setStyleSheet("""
-            QPushButton {
-                background-color: #292929;
-                color: white;
-                border: 1px solid #3B3B3B;
-                border-radius: 6px;
-                font-size: 14px;
-                padding: 4px;
-            }
-
-            QPushButton:hover {
-                background-color: #383838;
-                border: 1px solid #505050;
-            }
-
-            QPushButton:pressed {
-                background-color: #202020;
-            }
-        """)
+        self.back_button.setMinimumSize(95, 35)
 
         main_layout.addWidget(
             self.back_button,
@@ -129,18 +110,11 @@ class SMSEmailWindow(QWidget):
         self.sms_clear_button = QPushButton("Clear")
         self.sms_send_button = QPushButton("Send SMS")
 
-        self.sms_send_button.setStyleSheet("""
-            QPushButton {
-                background-color: #135097;
-                color: white;
-                padding: 10px;
-                font-weight: bold;
-                border-radius: 5px;
-            }
-        """)
+        self.sms_clear_button.setMinimumHeight(35)
+        self.sms_send_button.setMinimumHeight(35)
 
-        button_layout.addWidget(self.sms_clear_button)
-        button_layout.addWidget(self.sms_send_button)
+        button_layout.addWidget(self.sms_clear_button, 1)
+        button_layout.addWidget(self.sms_send_button, 1)
 
         layout.addLayout(button_layout)
         layout.addStretch()
@@ -194,18 +168,11 @@ class SMSEmailWindow(QWidget):
         self.email_clear_button = QPushButton("Clear")
         self.email_send_button = QPushButton("Send Email")
 
-        self.email_send_button.setStyleSheet("""
-            QPushButton {
-                background-color: #135097;
-                color: white;
-                padding: 10px;
-                font-weight: bold;
-                border-radius: 5px;
-            }
-        """)
+        self.email_clear_button.setMinimumHeight(35)
+        self.email_send_button.setMinimumHeight(35)
 
-        button_layout.addWidget(self.email_clear_button)
-        button_layout.addWidget(self.email_send_button)
+        button_layout.addWidget(self.email_clear_button, 1)
+        button_layout.addWidget(self.email_send_button, 1)
 
         layout.addLayout(button_layout)
         layout.addStretch()

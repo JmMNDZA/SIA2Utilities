@@ -124,7 +124,7 @@ class LoginForm(qtw.QWidget, Ui_W_LoginForm):
                 raise ValueError("Google did not return an email address.")
 
             display_name = user.get("name") or email
-            message = f"Signed in with Google as {display_name}."
+            message = "Google sign-in successful."
 
             qtw.QMessageBox.information(
                 self,
@@ -132,8 +132,7 @@ class LoginForm(qtw.QWidget, Ui_W_LoginForm):
                 message
             )
 
-            self.label_Message.setText(message)
-            self.login_successful.emit(email)
+            self.login_successful.emit(display_name)
 
         except Exception as error:
             qtw.QMessageBox.critical(

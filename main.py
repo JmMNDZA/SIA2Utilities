@@ -3,6 +3,7 @@ import sys
 
 from PySide6 import QtWidgets as qtw
 
+from google_auth import clear_saved_login
 from Application_FakeDataGenerator.fakedatagenerator import FakeDataGenerator
 from Application_Home.home import Home
 from Application_Login.login import LoginForm
@@ -74,9 +75,7 @@ class Application:
             lambda: self.show_window(self.fake_data_window)
         )
 
-        self.home_window.pushButton_4.clicked.connect(
-            lambda: self.show_window(self.login_window)
-        )
+        self.home_window.pushButton_4.clicked.connect(self.logout)
 
         # ======================================
         # URL SHORTENER NAVIGATION
@@ -112,7 +111,22 @@ class Application:
 
         print(f"Login successful: {username}")
 
+        self.home_window.set_profile_name(username)
         self.show_window(self.home_window)
+
+    def logout(self):
+
+        try:
+            clear_saved_login()
+        except OSError as error:
+            qtw.QMessageBox.warning(
+                self.home_window,
+                "Google Sign-Out Warning",
+                f"You were signed out, but the saved Google login could not "
+                f"be cleared: {error}"
+            )
+        finally:
+            self.show_window(self.login_window)
 
     # ==========================================
     # WINDOW NAVIGATION
