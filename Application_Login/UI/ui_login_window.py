@@ -121,7 +121,7 @@ class Ui_W_LoginForm(object):
         self.groupBox.setTitle(QCoreApplication.translate("W_LoginForm", u"Welcome", None))
         self.label.setText(QCoreApplication.translate("W_LoginForm", u"Username", None))
         self.label_2.setText(QCoreApplication.translate("W_LoginForm", u"Password", None))
-        self.checkBox.setText(QCoreApplication.translate("W_LoginForm", u"Remember me", None))
+        self.checkBox.setText(QCoreApplication.translate("W_LoginForm", u"Show Password", None))
         self.label_3.setText(QCoreApplication.translate("W_LoginForm", u"Forgot Password?", None))
         self.pb_Ok.setText(QCoreApplication.translate("W_LoginForm", u"Google", None))
         self.label_4.setText(QCoreApplication.translate("W_LoginForm", u"Already have an account?", None))

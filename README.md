@@ -67,3 +67,13 @@ python -m pip install google-auth google-auth-oauthlib google-api-python-client
 Google sign-in tokens are saved in `token.json`; both files are excluded from
 version control. Keep the OAuth client file private, and rotate its client
 secret if it has been committed or shared.
+
+## Fake Data Generator
+
+The fake data window fetches user records from Random User and exports the
+selected fields as CSV, Excel, or JSON. Install the API and Excel writer
+dependencies if needed:
+
+```sh
+python -m pip install requests pandas openpyxl
+```

@@ -59,7 +59,7 @@
       <item row="5" column="0">
        <widget class="QCheckBox" name="checkBox">
         <property name="text">
-         <string>Remember me</string>
+         <string>Show Password</string>
         </property>
        </widget>
       </item>
